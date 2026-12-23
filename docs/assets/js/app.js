@@ -121,9 +121,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const encoded = encodeURIComponent(targetUrl);
     const endpoints = [
       targetUrl,
-      "https://allorigins.win" + encoded,
-      "https://corsproxy.io?" + encoded,
-      "https://codetabs.com" + encoded,
+      "https://api.allorigins.win/raw?url=" + encoded,
+      "https://corsproxy.io/?url=" + encoded,
+      "https://api.codetabs.com/v1/proxy?quest=" + encoded,
     ];
 
     for (const endpoint of endpoints) {
