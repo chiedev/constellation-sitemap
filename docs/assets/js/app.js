@@ -123,6 +123,7 @@ document.addEventListener("DOMContentLoaded", function () {
       targetUrl,
       "https://allorigins.win" + encoded,
       "https://corsproxy.io?" + encoded,
+      "https://codetabs.com" + encoded,
     ];
 
     for (const endpoint of endpoints) {
