@@ -117,56 +117,22 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // 2. Bounded Fetch (Streams up to MAX_BYTES and aborts early on huge files)
+  const WORKER_PROXY_URL = "https://constellation-sitemap-proxy.chiedevph.workers.dev";
+
   async function fetchBoundedText(targetUrl, signal) {
-    const encoded = encodeURIComponent(targetUrl);
-    const endpoints = [
-      targetUrl,
-      "https://api.allorigins.win/raw?url=" + encoded,
-      "https://corsproxy.io/?url=" + encoded,
-      "https://api.codetabs.com/v1/proxy?quest=" + encoded,
-    ];
+    try {
+      const proxyUrl = new URL(WORKER_PROXY_URL);
+      proxyUrl.searchParams.set("url", targetUrl);
 
-    for (const endpoint of endpoints) {
-      if (signal && signal.aborted) return null;
-
-      const reqController = new AbortController();
-      const timeoutId = setTimeout(() => reqController.abort(), 6500);
-      const onParentAbort = () => reqController.abort();
-      if (signal) signal.addEventListener("abort", onParentAbort);
-
-      try {
-        const res = await fetch(endpoint, { signal: reqController.signal });
-        if (!res.ok || !res.body) {
-          clearTimeout(timeoutId);
-          continue;
-        }
-
-        const reader = res.body.getReader();
-        const decoder = new TextDecoder("utf-8");
-        let receivedBytes = 0;
-        let text = "";
-
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          receivedBytes += value.byteLength;
-          text += decoder.decode(value, { stream: true });
-
-          if (receivedBytes >= MAX_BYTES) {
-            await reader.cancel();
-            break;
-          }
-        }
-
-        clearTimeout(timeoutId);
+      const res = await fetch(proxyUrl.toString(), { signal });
+      if (res.ok) {
+        const text = await res.text();
         if (text && (text.includes("<loc>") || text.toLowerCase().includes("sitemap:"))) {
           return text;
         }
-      } catch (e) {
-        clearTimeout(timeoutId);
-      } finally {
-        if (signal) signal.removeEventListener("abort", onParentAbort);
       }
+    } catch (e) {
+      if (signal && signal.aborted) return null;
     }
     return null;
   }
