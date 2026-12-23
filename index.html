@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Constellation Sitemap — Interactive Visual XML Sitemap Explorer</title>
+  <meta name="description" content="Transform any website's XML sitemap into an interactive, animated node-graph constellation. Built with zero dependencies using HTML5 Canvas and vanilla JavaScript." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://github.io" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Constellation Sitemap — Visual XML Sitemap Explorer" />
+  <meta property="og:description" content="Enter any website URL to visualize its architecture as an interactive, force-directed node constellation." />
+  <meta property="og:url" content="https://github.io" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Constellation Sitemap — Visual XML Sitemap Explorer" />
+  <meta name="twitter:description" content="Interactive force-directed XML sitemap visualizer built with vanilla JavaScript and HTML5 Canvas." />
+
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://allorigins.win https://corsproxy.io https://*;" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Constellation Sitemap",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web",
+    "description": "Interactive visual XML sitemap constellation generator built with zero dependencies using HTML5 Canvas and vanilla JavaScript.",
+    "author": {
+      "@type": "Person",
+      "name": "chiedev",
+      "url": "https://github.com"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="top-bar" aria-label="Theme Preferences">
+      <div class="theme-switcher" role="radiogroup" aria-label="Color Theme">
+        <button type="button" class="theme-btn" data-theme-value="auto" role="radio" aria-checked="true">
+          Auto
+        </button>
+        <button type="button" class="theme-btn" data-theme-value="light" role="radio" aria-checked="false">
+          Light
+        </button>
+        <button type="button" class="theme-btn" data-theme-value="dark" role="radio" aria-checked="false">
+          Dark
+        </button>
+      </div>
+    </nav>
+
+    <header class="app-header">
+      <div class="brand-badge">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Open-Source Concept</span>
+      </div>
+      <h1>Constellation Sitemap</h1>
+      <p class="subtitle">
+        Enter any public website domain or sitemap XML URL to map its architecture as an interactive node constellation.
+      </p>
+    </header>
+
+    <main>
+      <section class="controls-section" aria-label="Sitemap Input Controls">
+        <form id="sitemap-form" class="url-form" novalidate>
+          <label for="site-url" class="sr-only">Website or Sitemap URL</label>
+          <input
+            type="text"
+            id="site-url"
+            name="site-url"
+            class="url-input"
+            placeholder="e.g. https://example.com, or https://example.com/sitemap.xml, or example.com"
+            autocomplete="url"
+            spellcheck="false"
+            aria-describedby="format-help"
+            required
+          />
+          <button type="submit" id="generate-btn" class="primary-btn">Generate</button>
+          <button type="button" id="toggle-xml-btn" class="secondary-btn" aria-expanded="false" aria-controls="raw-xml-drawer">
+            Paste XML
+          </button>
+        </form>
+
+        <p id="format-help" class="format-help">
+          Accepted formats: <code>https://example.com</code> • <code>https://example.com/sitemap.xml</code> • <code>example.com</code>
+        </p>
+
+        <div id="raw-xml-drawer" class="xml-drawer" hidden>
+          <label for="raw-xml-input" class="drawer-label">
+            Fallback: Paste raw <code>sitemap.xml</code> content directly if a site blocks external requests:
+          </label>
+          <textarea
+            id="raw-xml-input"
+            class="xml-textarea"
+            rows="5"
+            placeholder="<urlset><url><loc>https://example.com</loc></url></urlset>"
+          ></textarea>
+          <div class="drawer-actions">
+            <button type="button" id="parse-xml-btn" class="primary-btn">Render Pasted XML</button>
+          </div>
+        </div>
+
+        <p id="status-bar" class="status-bar" role="status" aria-live="polite">
+          Previewing sample constellation — enter any domain above to explore.
+        </p>
+      </section>
+
+      <section class="visualizer-section" aria-label="Interactive Node Graph">
+        <div id="canvas-container" class="canvas-container">
+          <div id="node-tooltip" class="node-tooltip" role="tooltip"></div>
+          <div class="canvas-legend" aria-hidden="true">
+            <span class="legend-item"><i class="dot dot-home"></i> Home</span>
+            <span class="legend-item"><i class="dot dot-hub"></i> Section</span>
+            <span class="legend-item"><i class="dot dot-page"></i> Page</span>
+          </div>
+          <div class="canvas-hint" aria-hidden="true">
+            Scroll / Pinch to zoom • Drag nodes • Click to visit
+          </div>
+          <canvas id="constellation-canvas"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>
+        Built with zero dependencies using Vanilla JS &amp; HTML5 Canvas • By
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer">chiedev</a>
+      </p>
+    </footer>
+  </div>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
