@@ -613,20 +613,39 @@ document.addEventListener("DOMContentLoaded", function () {
     requestAnimationFrame(animate);
   }
 
-  // 9. Initial Sample Constellation
-  const sampleUrls = [
-    "https://example.com",
-    "https://example.com",
-    "https://example.com",
-    "https://example.com",
-    "https://example.com",
-    "https://example.com",
-    "https://example.com",
-    "https://example.com",
-    "https://example.com",
-    "https://example.com",
+  // 9. Initial Sample Constellation (Deep 4-level hierarchy)
+  const demoBase = "https://" + "example.com";
+  const demoPaths = [
+    "/",
+    "/about/",
+    "/about/story/",
+    "/about/team/",
+    "/about/team/engineering/",
+    "/about/team/design/",
+    "/blog/",
+    "/blog/web/",
+    "/blog/web/canvas/",
+    "/blog/web/canvas/html5-physics/",
+    "/blog/web/canvas/particle-cooling/",
+    "/blog/web/serverless/",
+    "/blog/web/serverless/cloudflare-workers/",
+    "/blog/design/",
+    "/blog/design/obsidian-graph-ui/",
+    "/blog/design/dark-mode-contrast/",
+    "/docs/",
+    "/docs/getting-started/",
+    "/docs/getting-started/installation/",
+    "/docs/getting-started/configuration/",
+    "/docs/architecture/",
+    "/docs/architecture/security-csp/",
+    "/docs/architecture/sitemap-discovery/",
+    "/tools/",
+    "/tools/sitemap-visualizer/",
+    "/tools/xml-validator/",
+    "/contact/",
   ];
 
-  buildGraph("https://example.com", "example.com", sampleUrls);
+  const sampleUrls = demoPaths.map((p) => demoBase + p);
+  buildGraph(demoBase + "/", "example.com", sampleUrls);
   animate();
 });
